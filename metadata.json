@@ -1,0 +1,7 @@
+{
+  "name": "Manu Goswami | Salesforce Developer Portfolio",
+  "description": "Interactive developer portfolio and AI career assistant for Manu Goswami, specializing in Salesforce, APEX, and LWC.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
