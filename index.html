@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manu Goswami | Salesforce Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.99);
+            --text-main: #020617;
+            --text-muted: #475569;
+            --border: rgba(148, 163, 184, 0.5);
+            --accent-glow: rgba(99, 102, 241, 0.15);
+        }
+
+        [data-theme='dark'] {
+            --primary: #818cf8;
+            --secondary: #c084fc;
+            --bg-main: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.05);
+            --accent-glow: rgba(99, 102, 241, 0.2);
+        }
+
+        [data-theme='midnight'] {
+            --primary: #6366f1;
+            --secondary: #22d3ee;
+            --bg-main: #000000;
+            --bg-card: rgba(15, 15, 15, 0.8);
+            --text-main: #ffffff;
+            --text-muted: #64748b;
+            --border: rgba(255, 255, 255, 0.1);
+            --accent-glow: rgba(34, 211, 238, 0.1);
+        }
+
+        [data-theme='emerald'] {
+            --primary: #10b981;
+            --secondary: #34d399;
+            --bg-main: #064e3b;
+            --bg-card: rgba(6, 78, 59, 0.6);
+            --text-main: #ecfdf5;
+            --text-muted: #a7f3d0;
+            --border: rgba(16, 185, 129, 0.1);
+            --accent-glow: rgba(16, 185, 129, 0.2);
+        }
+
+        [data-theme='sunset'] {
+            --primary: #f59e0b;
+            --secondary: #ef4444;
+            --bg-main: #fffbeb;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-main: #451a03;
+            --text-muted: #92400e;
+            --border: rgba(245, 158, 11, 0.2);
+            --accent-glow: rgba(245, 158, 11, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            margin: 0;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Responsive Visibility Patch */
+        .text-theme-main { color: var(--text-main) !important; }
+        .text-theme-muted { color: var(--text-muted) !important; }
+        .bg-theme-main { background-color: var(--bg-main) !important; }
+        .bg-theme-card { background-color: var(--bg-card) !important; }
+        .border-theme { border-color: var(--border) !important; }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, var(--primary) 0.05, transparent 1px),
+                linear-gradient(to bottom, var(--primary) 0.05, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
+        }
+
+        .data-stream {
+            position: fixed;
+            width: 1px;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 5;
+            animation: stream linear infinite;
+        }
+
+        @keyframes stream {
+            0% { transform: translateY(-120vh); }
+            100% { transform: translateY(120vh); }
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 35px -10px var(--accent-glow);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+    <script>
+        window.process = window.process || { env: {} };
+    </script>
+
+<link rel="stylesheet" href="/index.css">
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react": "https://esm.sh/react@^19.0.0",
+    "react-dom": "https://esm.sh/react-dom@^19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@^19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@^0.454.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/manu-goswami-_-salesforce-developer-portfolio/assets/index-BsvWe5og.js"></script>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <div id="root"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.body;
+            for(let i=0; i<15; i++) {
+                const stream = document.createElement('div');
+                stream.className = 'data-stream';
+                stream.style.left = Math.random() * 100 + 'vw';
+                stream.style.animationDuration = (Math.random() * 8 + 4) + 's';
+                stream.style.animationDelay = (Math.random() * 5) + 's';
+                root.appendChild(stream);
+            }
+        });
+    </script>
+</body>
+</html>
